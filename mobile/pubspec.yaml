@@ -1,0 +1,35 @@
+name: cryptobazaar
+description: CryptoBazaar Android app — gated P2P stablecoin exchange. Talks to the deployed Vercel API.
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.8.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  app_links: ^6.4.1
+  clerk_auth: 0.0.18-beta
+  clerk_flutter: 0.0.18-beta
+  google_fonts: 8.2.1
+  http: ^1.6.0
+  intl: ^0.20.2
+  url_launcher: ^6.3.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/icon.png
+
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: assets/icon.png
+  min_sdk_android: 24
