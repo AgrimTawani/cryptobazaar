@@ -36,22 +36,43 @@ void main() {
   test('onboarding steps follow web deriveSteps rules', () {
     OnboardingStatus s(Map<String, dynamic> j) => OnboardingStatus.fromJson(j);
 
-    expect(s({'kyc': 'NOT_STARTED'}).steps,
-        [StepState.active, StepState.locked, StepState.locked, StepState.locked]);
-    expect(s({'kyc': 'PASSED', 'edd': 'FAILED'}).steps,
-        [StepState.done, StepState.done, StepState.active, StepState.locked]);
+    expect(s({'kyc': 'NOT_STARTED'}).steps, [
+      StepState.active,
+      StepState.locked,
+      StepState.locked,
+      StepState.locked,
+    ]);
+    expect(s({'kyc': 'PASSED', 'edd': 'FAILED'}).steps, [
+      StepState.done,
+      StepState.done,
+      StepState.active,
+      StepState.locked,
+    ]);
     expect(
-        s({'kyc': 'PASSED', 'edd': 'PASSED', 'interview': 'PASSED', 'walletAddress': '0xabc'}).steps,
-        everyElement(StepState.done));
+      s({
+        'kyc': 'PASSED',
+        'edd': 'PASSED',
+        'interview': 'PASSED',
+        'walletAddress': '0xabc',
+      }).steps,
+      everyElement(StepState.done),
+    );
     expect(s({'userStatus': 'VERIFIED'}).isVerified, isTrue);
   });
 
   test('chat only enabled for parties in chat states', () {
     OrderDetail d(String status, String role) => OrderDetail.fromJson({
-          'id': '1', 'orderId': 'x', 'asset': 'USDC', 'chain': 'POLYGON',
-          'amount': '1', 'originalAmount': '1', 'pricePerUnit': '90', 'totalValueInr': '90',
-          'status': status, 'viewerRole': role,
-        });
+      'id': '1',
+      'orderId': 'x',
+      'asset': 'USDC',
+      'chain': 'POLYGON',
+      'amount': '1',
+      'originalAmount': '1',
+      'pricePerUnit': '90',
+      'totalValueInr': '90',
+      'status': status,
+      'viewerRole': role,
+    });
     expect(d('BUYER_MATCHED', 'buyer').chatEnabled, isTrue);
     expect(d('LISTED', 'seller').chatEnabled, isFalse);
     expect(d('BUYER_PAID', 'observer').chatEnabled, isFalse);

@@ -50,3 +50,21 @@ with the same key. Without `key.properties` the build falls back to debug keys.
 
 The release lint check (`lintVital*`) needs Gradle to run on JDK 21+; on an
 older JDK `android/build.gradle.kts` skips it so the build still succeeds.
+
+## Releasing an update
+
+Phones running the app check GitHub for a newer `mobile-v*` release on launch
+(and from Account → Check for updates) and offer the APK. Android installs it
+over the old version because it is signed with the same key.
+
+1. Bump `version:` in `pubspec.yaml` (raise the `+build` number too) and
+   `AppConfig.appVersion` in `lib/config.dart`; a test checks they match.
+2. `flutter build apk --release --split-per-abi --target-platform android-arm64`
+   (versionCode becomes 2000 + build number) and the universal build with the
+   same code, `flutter build apk --release --build-number 2000+N`, so either
+   APK can always update the other.
+3. `gh release create mobile-vX.Y.Z <arm64 apk> <universal apk>` — the
+   update check prefers the asset whose name contains `arm64`.
+
+Fonts (Manrope, Bebas Neue, SIL OFL) are bundled in `assets/fonts` so the UI
+never depends on downloading them.

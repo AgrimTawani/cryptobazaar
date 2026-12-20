@@ -22,7 +22,7 @@ class ApiException implements Exception {
 /// the browser's `__session` cookie.
 class ApiClient {
   ApiClient({required this.tokenProvider, http.Client? httpClient})
-      : _http = httpClient ?? http.Client();
+    : _http = httpClient ?? http.Client();
 
   final TokenProvider tokenProvider;
   final http.Client _http;
@@ -65,8 +65,8 @@ class ApiClient {
       final msg = data is Map && data['error'] != null
           ? '${data['error']}'
           : res.statusCode == 401 || signedOut
-              ? 'Please sign in again.'
-              : 'Request failed (${res.statusCode})';
+          ? 'Please sign in again.'
+          : 'Request failed (${res.statusCode})';
       throw ApiException(res.statusCode, msg);
     }
     if (data == null && res.body.isNotEmpty) {
@@ -81,20 +81,24 @@ class ApiClient {
   Future<void> syncUser() => _send('POST', '/api/users/sync');
 
   Future<OnboardingStatus> onboardingStatus() async =>
-      OnboardingStatus.fromJson(await _get('/api/onboarding/status') as Map<String, dynamic>);
+      OnboardingStatus.fromJson(
+        await _get('/api/onboarding/status') as Map<String, dynamic>,
+      );
 
   // ── Marketplace ──────────────────────────────────────────────────────
-  Future<List<OrderRow>> listings() async => ((await _get('/api/orders')) as List)
-      .map((e) => OrderRow.fromJson(e as Map<String, dynamic>))
-      .toList();
+  Future<List<OrderRow>> listings() async =>
+      ((await _get('/api/orders')) as List)
+          .map((e) => OrderRow.fromJson(e as Map<String, dynamic>))
+          .toList();
 
   Future<List<OrderRow>> myActiveOrders() async =>
       ((await _get('/api/orders?mine=true')) as List)
           .map((e) => OrderRow.fromJson(e as Map<String, dynamic>))
           .toList();
 
-  Future<OrderDetail> order(String id) async =>
-      OrderDetail.fromJson(await _get('/api/orders/$id') as Map<String, dynamic>);
+  Future<OrderDetail> order(String id) async => OrderDetail.fromJson(
+    await _get('/api/orders/$id') as Map<String, dynamic>,
+  );
 
   Future<List<ChatMessage>> chat(String id) async =>
       ((await _get('/api/orders/$id/chat')) as List)
@@ -105,8 +109,9 @@ class ApiClient {
       _send('POST', '/api/orders/$id/chat', {'content': content});
 
   // ── Dashboard ────────────────────────────────────────────────────────
-  Future<DashboardStats> dashboardStats() async =>
-      DashboardStats.fromJson(await _get('/api/dashboard/stats') as Map<String, dynamic>);
+  Future<DashboardStats> dashboardStats() async => DashboardStats.fromJson(
+    await _get('/api/dashboard/stats') as Map<String, dynamic>,
+  );
 
   Future<List<ActivityItem>> tradeHistory() async {
     final data = await _get('/api/dashboard/orders') as Map<String, dynamic>;

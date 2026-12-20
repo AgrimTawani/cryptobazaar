@@ -29,5 +29,12 @@ class AppConfig {
   static const oauthRedirectScheme = 'in.cryptobazaar.app';
   static const oauthRedirectUri = '$oauthRedirectScheme://sso-callback';
 
+  /// Must match `version:` in pubspec.yaml (a test enforces this). Used by
+  /// the in-app update check.
+  static const appVersion = '0.2.0';
+
+  /// GitHub repo whose `mobile-v*` releases carry the APKs.
+  static const githubRepo = 'AgrimTawani/cryptobazaar';
+
   static Uri webUrl(String path) => Uri.parse('$apiBaseUrl$path');
 }

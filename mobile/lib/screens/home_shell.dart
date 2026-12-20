@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../api/models.dart';
 import '../app_scope.dart';
+import '../theme.dart';
 import 'account_screen.dart';
 import 'marketplace_screen.dart';
 import 'trades_screen.dart';
@@ -33,7 +34,9 @@ class _HomeShellState extends State<HomeShell> {
     final api = AppScope.of(context).api;
     try {
       await api.syncUser();
-    } catch (_) {/* non-fatal, mirrors web */}
+    } catch (_) {
+      /* non-fatal, mirrors web */
+    }
     await refreshStatus();
   }
 
@@ -47,7 +50,9 @@ class _HomeShellState extends State<HomeShell> {
         _navigated = true;
         setState(() => _tab = 2);
       }
-    } catch (_) {/* shown as unknown status */}
+    } catch (_) {
+      /* shown as unknown status */
+    }
   }
 
   bool _navigated = false;
@@ -56,19 +61,43 @@ class _HomeShellState extends State<HomeShell> {
   Widget build(BuildContext context) {
     final verified = _status?.isVerified ?? false;
     return Scaffold(
-      body: IndexedStack(index: _tab, children: [
-        MarketplaceScreen(isVerified: verified),
-        const TradesScreen(),
-        AccountScreen(status: _status, onRefresh: refreshStatus),
-      ]),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _tab,
-        onDestinationSelected: (i) => setState(() => _tab = i),
-        destinations: const [
-          NavigationDestination(icon: Icon(Icons.storefront_outlined), selectedIcon: Icon(Icons.storefront), label: 'Market'),
-          NavigationDestination(icon: Icon(Icons.swap_horiz_rounded), label: 'My trades'),
-          NavigationDestination(icon: Icon(Icons.person_outline), selectedIcon: Icon(Icons.person), label: 'Account'),
+      body: IndexedStack(
+        index: _tab,
+        children: [
+          MarketplaceScreen(isVerified: verified),
+          const TradesScreen(),
+          AccountScreen(status: _status, onRefresh: refreshStatus),
         ],
+      ),
+      bottomNavigationBar: DecoratedBox(
+        decoration: const BoxDecoration(
+          border: Border(top: BorderSide(color: CB.border)),
+        ),
+        child: NavigationBar(
+          selectedIndex: _tab,
+          onDestinationSelected: (i) => setState(() => _tab = i),
+          destinations: [
+            const NavigationDestination(
+              icon: Icon(Icons.storefront_outlined),
+              selectedIcon: Icon(Icons.storefront),
+              label: 'Market',
+            ),
+            const NavigationDestination(
+              icon: Icon(Icons.swap_horiz_rounded),
+              label: 'My trades',
+            ),
+            NavigationDestination(
+              icon: Badge(
+                isLabelVisible: _status != null && !verified,
+                backgroundColor: CB.purple,
+                smallSize: 8,
+                child: const Icon(Icons.person_outline),
+              ),
+              selectedIcon: const Icon(Icons.person),
+              label: 'Account',
+            ),
+          ],
+        ),
       ),
     );
   }

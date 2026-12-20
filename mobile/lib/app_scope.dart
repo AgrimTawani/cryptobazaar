@@ -22,5 +22,6 @@ class AppScope extends InheritedWidget {
       context.dependOnInheritedWidgetOfExactType<AppScope>()!;
 
   @override
-  bool updateShouldNotify(AppScope old) => old.api != api || old.isGuest != isGuest;
+  bool updateShouldNotify(AppScope old) =>
+      old.api != api || old.isGuest != isGuest;
 }

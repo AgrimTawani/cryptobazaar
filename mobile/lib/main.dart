@@ -11,13 +11,18 @@ import 'screens/home_shell.dart';
 import 'screens/login_screen.dart';
 import 'screens/marketplace_screen.dart';
 import 'theme.dart';
+import 'update_check.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
-    statusBarColor: Colors.transparent,
-    statusBarIconBrightness: Brightness.dark,
-  ));
+  SystemChrome.setSystemUIOverlayStyle(
+    const SystemUiOverlayStyle(
+      statusBarColor: Colors.transparent,
+      statusBarIconBrightness: Brightness.dark,
+      systemNavigationBarColor: CB.white,
+      systemNavigationBarIconBrightness: Brightness.dark,
+    ),
+  );
   runApp(const CryptoBazaarApp());
 }
 
@@ -38,7 +43,9 @@ class CryptoBazaarApp extends StatelessWidget {
         title: 'CryptoBazaar',
         debugShowCheckedModeBanner: false,
         theme: buildTheme(),
-        home: const ClerkErrorListener(child: AuthGate()),
+        // The brand is light-only; ignore the phone's dark mode.
+        themeMode: ThemeMode.light,
+        home: const ClerkErrorListener(child: UpdatePrompt(child: AuthGate())),
       ),
     );
   }
@@ -70,7 +77,9 @@ class _AuthGateState extends State<AuthGate> {
       },
       signedOutBuilder: (context, auth) {
         _signedInApi = null;
-        if (!_guest) return LoginScreen(onBrowse: () => setState(() => _guest = true));
+        if (!_guest) {
+          return LoginScreen(onBrowse: () => setState(() => _guest = true));
+        }
         _guestApi ??= ApiClient(tokenProvider: () async => null);
         return AppScope(
           api: _guestApi!,
